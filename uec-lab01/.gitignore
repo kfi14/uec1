@@ -1,0 +1,10 @@
+# ALL log files
+*.log
+
+
+xvlog.pg
+
+# .dvt directory except selected files
+.dvt/*
+!.dvt/default.build
+!.dvt/default.ls

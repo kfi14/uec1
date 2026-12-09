@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../uec-lab01"
+		},
+		{
+			//"name": "ASDF",
+			"path": "../uec1-lab02"
+		}
+	],
+	"settings": {}
+}

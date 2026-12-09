@@ -5,6 +5,11 @@ module counter_test;
 localparam int WIDTH = 4;
 localparam logic [WIDTH-1:0] MAX_COUNT = 7;
 
+//5
+localparam logic [WIDTH-1:0] MAX_COUNT_0 = 5;
+localparam logic [WIDTH-1:0] MAX_COUNT_1 = 3;
+localparam int COUNTERS_SIM_CYCLES = 30;
+
 /* Local variables and signals */
 
 logic clk, rst_n;
@@ -12,6 +17,10 @@ logic clk, rst_n;
 logic [WIDTH-1:0] value;
 logic enabled;
 
+//5
+logic [WIDTH-1:0] value_0;
+logic [WIDTH-1:0] value_1;
+logic overflow_counters;
 
 /* Submodules placement */
 
@@ -25,6 +34,19 @@ counter #(
     .value
 );
 
+//5
+counters #(
+    .WIDTH(WIDTH),
+    .MAX_COUNT_0(MAX_COUNT_0),
+    .MAX_COUNT_1(MAX_COUNT_1)
+) dut_counters (
+    .clk(clk),
+    .rst_n(rst_n),
+    .enabled(enabled),
+    .value_0(value_0),
+    .value_1(value_1),
+    .overflow(overflow_counters)
+);
 
 /* Tasks and functions definitions */
 
@@ -64,6 +86,16 @@ task test_enabled_counter();
     end
 endtask
 
+//5
+task test_counters();
+    enabled = 1'b1;
+
+    reset();
+
+    for (int i = 0; i < COUNTERS_SIM_CYCLES; ++i) begin
+        @(negedge clk);
+    end
+endtask
 
 /* Clock generation */
 
@@ -85,6 +117,7 @@ initial begin
 
     test_disabled_counter();
     test_enabled_counter();
+    test_counters();
 
     $finish;
 end
